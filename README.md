@@ -1,8 +1,8 @@
 # Smart College ERP 🎓
 
-A full-stack **microservices-based College ERP system** designed to automate and simplify academic and administrative operations of educational institutions.
+A full-stack **microservices-based College ERP system** developed to automate and simplify academic and administrative operations of educational institutions.
 
-The system provides separate access for **Administrators, Faculty Members, Students, and Parents**, allowing them to manage students, courses, attendance, marks, notifications, and other academic activities through a centralized platform.
+The system provides dedicated modules for **Administrators, Faculty Members, Students, and Parents** to manage student records, courses, attendance, marks, and notifications through a centralized platform.
 
 ---
 
@@ -11,18 +11,18 @@ The system provides separate access for **Administrators, Faculty Members, Stude
 ## Role-Based Modules
 
 ### 👨‍💼 Admin
-- Manage students, faculty, courses, and academic data
+- Manage students, faculty members, courses, and academic records
+- Manage users and system access
 - Monitor overall college activities
-- Manage system users and permissions
 
 ### 👨‍🏫 Faculty
 - Manage assigned courses
 - Mark student attendance
 - Upload and manage marks
-- View student information
+- View student academic details
 
 ### 👨‍🎓 Student
-- View profile details
+- View profile information
 - Check attendance records
 - View marks and academic performance
 - Receive notifications
@@ -36,7 +36,7 @@ The system provides separate access for **Administrators, Faculty Members, Stude
 
 # 🏗️ System Architecture
 
-The application follows a **Microservices Architecture** with independent backend services communicating through API Gateway and service discovery.
+The project follows a **Microservices Architecture** where different services handle specific responsibilities and communicate through API Gateway and Service Discovery.
 
 ```
                          React Frontend
@@ -68,42 +68,49 @@ The application follows a **Microservices Architecture** with independent backen
 - MySQL 8
 - Maven Multi Module Project
 
-### Microservices
+## Microservices
 
-- **Eureka Server**
-  - Service discovery and registration
+### Eureka Server
+- Service discovery and registration
 
-- **API Gateway**
-  - Request routing
-  - JWT authentication
-  - CORS handling
+### API Gateway
+- Centralized request routing
+- JWT authentication
+- CORS handling
 
-- **College ERP Service**
-  - Core business logic
-  - Student, Faculty, Parent, Course, Attendance, Marks management
+### College ERP Service
 
-- **Notification Service**
-  - Kafka consumer
-  - Email notification handling
+Handles the main business logic:
 
+- Authentication
+- Student management
+- Faculty management
+- Parent management
+- Course management
+- Attendance management
+- Marks management
+- Admin operations
 
-## Additional Libraries
+### Notification Service
+
+- Kafka consumer
+- Email notification service
+
+---
+
+# 📚 Additional Libraries
 
 - JWT Authentication  
   - jjwt 0.11.5
 
-- Face Recognition Module
-  - bytedeco javacv-platform 1.5.9
-
-- API Documentation
+- API Documentation  
   - Springdoc OpenAPI 2.3.0
-
 
 ---
 
-# 💻 Frontend
+# 💻 Frontend Technology Stack
 
-Built using **React.js** with a responsive user interface.
+The frontend is developed using **React.js**.
 
 ### Technologies Used
 
@@ -113,7 +120,6 @@ Built using **React.js** with a responsive user interface.
 - Axios
 - Recharts
 - React Hot Toast
-- React Webcam
 - date-fns
 - clsx
 
@@ -126,7 +132,6 @@ Built using **React.js** with a responsive user interface.
 ```
 Smart-College-ERP
 
-│
 ├── college-erp-backend
 │
 │   ├── eureka-server
@@ -146,12 +151,10 @@ Smart-College-ERP
 │   │     ├── attendance
 │   │     ├── marks
 │   │     ├── admin
-│   │     ├── face
 │   │     └── common
 │   │
 │   └── notification-service
 │         └── Kafka Consumer + Email Service
-│
 │
 └── college-erp-frontend
     │
@@ -167,39 +170,44 @@ Smart-College-ERP
 
 # 🔐 Security Implementation
 
-- JWT-based authentication
-- Role-Based Access Control (RBAC)
-- Secure API Gateway filtering
-- Protected routes using JWT validation
+The application uses **JWT Authentication** and **Role-Based Access Control**.
 
-Authentication flow:
+Security Features:
+
+- JWT-based login authentication
+- API Gateway token validation
+- Protected backend APIs
+- Role-based authorization
+- Secure communication between services
+
+Authentication Flow:
 
 ```
 User Login
-    |
-    |
+     |
+     |
 JWT Token Generated
-    |
-    |
+     |
+     |
 API Gateway Validation
-    |
-    |
-Microservice Request Processing
+     |
+     |
+ERP Microservice Request Processing
 ```
 
 ---
 
 # 📨 Notification System
 
-The application uses **Apache Kafka** for asynchronous communication.
+The project uses **Apache Kafka** for asynchronous communication.
 
-Example:
+Notification Flow:
 
 ```
 College ERP Service
           |
           |
-       Kafka Topic
+      Kafka Topic
           |
           |
 Notification Service
@@ -208,32 +216,15 @@ Notification Service
         Email
 ```
 
-Kafka runs using **KRaft mode without Zookeeper**.
+Kafka is configured using **KRaft mode without Zookeeper**.
 
 ---
 
-# 🤖 Face Recognition Attendance
+# ⚙️ Project Setup & Execution
 
-The ERP includes an AI-based face recognition module for automated attendance management.
+## Backend Setup
 
-Technology used:
-
-- JavaCV
-- Bytedeco OpenCV Platform
-
-Benefits:
-
-- Reduces manual attendance work
-- Improves attendance accuracy
-- Provides faster student verification
-
----
-
-# ⚙️ Running the Project
-
-## Backend
-
-Navigate to backend folder:
+Navigate to backend directory:
 
 ```bash
 cd college-erp-backend
@@ -253,26 +244,26 @@ mvn test
 
 ---
 
-## Run Complete Backend Using Docker
+# 🐳 Running Using Docker Compose
 
-Start all services:
+Start all backend services:
 
 ```bash
 docker-compose up -d
 ```
 
-Services started:
+Available Services:
 
 | Service | Port |
 |---|---|
 | Eureka Server | 8761 |
 | API Gateway | 8080 |
-| ERP Service | 8081 |
+| College ERP Service | 8081 |
 | Notification Service | 8082 |
 | MySQL | 3306 |
 | Kafka | 9092 |
 
-Stop containers:
+Stop services and remove data:
 
 ```bash
 docker-compose down -v
@@ -306,7 +297,7 @@ Frontend runs on:
 http://localhost:3000
 ```
 
-Build production version:
+Create production build:
 
 ```bash
 npm run build
@@ -319,20 +310,22 @@ npm run build
 ## Backend
 
 - Follow package-by-feature architecture
-- Use constructor-based dependency injection
+- Use constructor injection
 - Avoid field injection
-- DTO-based request/response handling
+- Use DTO-based request and response handling
 - Validate requests using Jakarta Validation
+- Maintain clean separation between Controller, Service, Repository, and Entity layers
 
-Example structure:
+Backend package structure:
 
 ```
 student
- ├── controller
- ├── dto
- ├── entity
- ├── repository
- └── service
+
+├── controller
+├── dto
+├── entity
+├── repository
+└── service
 ```
 
 ---
@@ -341,8 +334,8 @@ student
 
 - Functional React components
 - React Hooks
-- Centralized API services
 - Context API for authentication
+- Centralized API service handling
 - Domain-based API modules
 
 Example:
@@ -350,14 +343,15 @@ Example:
 ```
 services/api.js
 
-studentAPI
-authAPI
-facultyAPI
+├── authAPI
+├── studentAPI
+├── facultyAPI
+└── parentAPI
 ```
 
 ---
 
-# 🗄️ Database
+# 🗄️ Database Configuration
 
 Database:
 
@@ -372,18 +366,17 @@ erp_main
 erp_notifications
 ```
 
-Database configuration:
+Database Features:
 
 - Hibernate DDL Auto Update
-- DataSeeder for initial data
-
-No migration framework is used.
+- Initial data creation using DataSeeder
+- JPA-based database interaction
 
 ---
 
 # 📖 API Documentation
 
-Swagger documentation is available through:
+Swagger UI:
 
 ```
 /swagger-ui/index.html
@@ -391,23 +384,29 @@ Swagger documentation is available through:
 
 ---
 
-# 📦 Maven Information
+# 📦 Maven Project Information
 
-Project:
+Group:
 
 ```
-com.erp:college-erp-parent:2.0.0
+com.erp
 ```
 
-Multi-module Maven structure:
+Version:
+
+```
+2.0.0
+```
+
+Project Modules:
 
 ```
 college-erp-backend
- |
- ├── eureka-server
- ├── api-gateway
- ├── college-erp-service
- └── notification-service
+
+├── eureka-server
+├── api-gateway
+├── college-erp-service
+└── notification-service
 ```
 
 ---
@@ -424,13 +423,13 @@ Full Stack Developer | Java | Spring Boot | React
 # ⭐ Future Enhancements
 
 - Mobile application support
-- Advanced analytics dashboard
 - Cloud deployment
-- Real-time chat between faculty and students
-- AI-based performance prediction
+- Advanced analytics dashboard
+- Real-time communication between users
+- AI-based academic insights
 
 ---
 
 # 📄 License
 
-This project is developed for educational and learning purposes.
+This project is developed for educational and portfolio purposes.
